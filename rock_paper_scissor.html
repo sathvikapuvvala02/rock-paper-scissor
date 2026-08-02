@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin:0;
+            border:0;
+            height:96vh;
+            width:96vw;
+        }
+        h1{
+            margin-top: 0;
+            text-align: center;
+            line-height:5rem;
+            height:5rem;
+            background-color: blueviolet;
+        }
+        .choices{
+            display:flex;
+            margin-top: 50px;
+            gap:5rem;
+            justify-content: center;
+            flex-direction: row;
+        }
+        img{
+            height:200px;
+            width:200px;
+            object-fit: cover;
+            border-radius: 50%;;
+        }
+        .choice{
+            display:flex;
+            justify-content: center;
+            height:215px;
+            width:215px;
+            align-items: center;
+            border-radius: 50%;
+            cursor:cell;
+        }
+        .choice:hover{
+            opacity: 2.5;
+            background-color:rgb(1, 4, 17);
+        }
+        .score{
+            margin-top: 50px;
+            font-size: 1.5rem;
+            display:flex;
+            flex-direction: row;
+            justify-content: center;
+            gap:400px;
+        }
+        .explain{
+            margin-top: 20px;
+            border-radius: 20px;
+            margin-left:50%;
+            background-color: brown;
+            color:white;
+            width:fit-content;
+            display:flex;
+            transform:translateX(-50%)
+        }
+    </style>
+</head>
+<body>
+    <h1>Rock Paper Scissor Game</h1>
+    <div class="choices">
+        <div class="choice" id="rock">
+            <img src="rock.png">
+        </div>
+        <div class="choice" id="paper">
+            <img src="paper.png">
+        </div>
+        <div class="choice" id="scissor">
+            <img src="scissor.jpeg">
+        </div>
+    </div>
+    <div class="score">
+        <div class="user">
+            <p id="user-Score">0</p>
+            <p>User</p>
+        </div>
+        <div class="Bot">
+            <p id="comp-score">0</p>
+            <p>Bot</p>
+        </div>
+    </div>
+    <div class="explain">
+            <p id="msg">Confirm Your Choice</p>
+    </div>
+
+    <script>
+        let uscore=0;
+        let cscore=0;
+        const userScorePara = document.querySelector("#user-Score");
+        const compScorePara = document.querySelector("#comp-score");
+        const choices=document.querySelectorAll(".choice");
+        const msg=document.querySelector("#msg");
+
+        const compchoice=()=>{
+            const options=["rock","paper","scissor"];
+            const r=Math.floor(Math.random()*3);
+            return options[r];
+        }
+        const showwinner=(userwin,user,comp)=>{
+            if(userwin){
+                uscore++;
+                userScorePara.innerText = uscore;
+                msg.innerText = `You Won! ${user} beats ${comp}`;
+            }
+            else{
+                cscore++;
+                compScorePara.innerText = cscore;
+                msg.innerText = `You Lost! ${comp} beats ${user}`;
+            }
+        }
+        const playgame=(user)=>{
+            const comp=compchoice();
+
+            if(user==comp){
+                msg.innerText="It was a Draw.! Play Again.";
+            }
+            else{
+
+            let userwin=true;
+            if(user=="rock"){
+                userwin=comp=="paper"?false:true;
+            }
+            else if(user=="paper"){
+                userwin=comp=="rock"?false:true;
+            }
+            else{
+                userwin=comp=="rock"?false:true;
+            } 
+            showwinner(userwin,user,comp);
+
+            }
+
+
+        }
+        choices.forEach((choice) => {
+            choice.addEventListener("click",() =>
+        {
+            const user=choice.getAttribute("id"); 
+            playgame(user);
+        })
+            
+        });
+
+
+    </script>
+    
+</body>
+</html>
